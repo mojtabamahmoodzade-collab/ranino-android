@@ -3,140 +3,352 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102a43">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102A43">
 <title>رانینو | آموزش رانندگی</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --navy:#102A43;--navy2:#183B56;--teal:#16A6A0;
+ --gold:#F4B942;--bg:#F2F6FA;--white:#fff;
+ --text:#203449;--muted:#75869A;--border:#E6EDF3;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f7fa;color:#172b3a;font-family:Tahoma,Arial;line-height:1.9}
-header{background:#102a43;color:white;padding:25px 18px;border-radius:0 0 25px 25px}
-header h1{margin:0;color:#f4b942}
-header p{margin:5px 0}
-main{max-width:650px;margin:auto;padding:16px}
-.card{background:white;padding:17px;margin:13px 0;border-radius:16px;box-shadow:0 3px 12px #102a4310}
-button{border:0;border-radius:11px;padding:12px;margin:5px;font:inherit;cursor:pointer}
-.primary{background:#16a6a0;color:white}
-.option{display:block;width:100%;text-align:right;background:#edf2f6;color:#102a43}
-.option:disabled{opacity:1}
-.good{background:#d9f5e5!important}
-.bad{background:#ffe0e0!important}
-.small{color:#667788;font-size:13px}
-.hidden{display:none}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'Vazirmatn',Tahoma,sans-serif;
+ padding-bottom:85px;transition:.2s;
+}
+body.dark{--bg:#101D2B;--white:#1B2C3D;--text:#F1F5F9;--muted:#A8B5C4;--border:#304255}
+button{font-family:inherit;cursor:pointer;border:0}
+header{
+ background:linear-gradient(135deg,var(--navy),var(--navy2));
+ color:white;padding:22px 18px 30px;border-radius:0 0 28px 28px;
+}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+ width:45px;height:45px;border-radius:15px;background:var(--gold);
+ color:var(--navy);display:grid;place-items:center;
+ font-size:25px;font-weight:900;
+}
+.brand strong{font-size:21px}
+.brand small{display:block;color:#BFD0DE;font-size:11px}
+.avatar{background:#ffffff20;border-radius:13px;padding:10px}
+.welcome{margin-top:24px}
+.welcome h2{margin:0 0 5px;font-size:21px}
+.welcome p{margin:0;color:#C6D5E2;font-size:13px}
+.container{padding:18px;max-width:650px;margin:auto}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:10px 0 13px}
+.section-title h3{margin:0;font-size:16px}
+.section-title span{font-size:12px;color:var(--muted)}
+.hero{
+ background:linear-gradient(120deg,#16A6A0,#087E83);
+ border-radius:20px;padding:20px;color:white;margin-top:-3px;
+ box-shadow:0 8px 22px #087e8325;
+}
+.hero h3{font-size:18px;margin:0 0 7px}
+.hero p{font-size:12px;margin:0 0 16px;color:#E0FFFF}
+.primary{
+ background:var(--gold);color:var(--navy);font-weight:800;
+ padding:11px 18px;border-radius:12px;
+}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile,.panel,.stat{
+ background:var(--white);border:1px solid var(--border);
+ border-radius:17px;padding:15px;
+}
+.tile{min-height:112px;text-align:right;color:var(--text)}
+.tile .ico{font-size:25px;display:block;margin-bottom:8px}
+.tile strong{font-size:13px;display:block}
+.tile small{font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{text-align:center;padding:13px 5px}
+.stat b{font-size:21px;color:var(--teal);display:block}
+.stat small{font-size:10px;color:var(--muted)}
+.page{display:none}
+.page.active{display:block}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;z-index:10;
+ background:var(--white);border-top:1px solid var(--border);
+ display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+}
+.navbtn{background:none;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center;min-width:55px}
+.navbtn span{font-size:21px}
+.navbtn.active{color:var(--teal);font-weight:800}
+.panel{margin-bottom:13px}
+.panel h3{font-size:15px;margin:0 0 10px}
+.panel p{font-size:13px;line-height:2;color:var(--muted)}
+.rowline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.rowline:last-child{border:0}
+.rowline strong{font-size:13px}
+.rowline small{color:var(--muted);font-size:11px}
+.action{background:var(--teal);color:white;padding:10px 14px;border-radius:11px;font-weight:700}
+.secondary{background:var(--bg);color:var(--text);padding:10px 14px;border-radius:11px}
+.option{
+ display:block;width:100%;text-align:right;padding:13px;margin:9px 0;
+ background:var(--bg);border:1px solid var(--border);
+ border-radius:12px;color:var(--text);font-size:13px;
+}
+.option.selected{border:2px solid var(--teal);background:#16A6A015}
+.option.correct{border:2px solid #16A36A;background:#16A36A15}
+.option.wrong{border:2px solid #D9534F;background:#D9534F12}
+.feedback{padding:12px;border-radius:12px;background:var(--bg);font-size:13px;line-height:2;margin-top:12px}
+.progress{height:9px;background:var(--border);border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--teal);width:0}
+input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px}
+select{font-family:inherit;padding:9px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text)}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.bigicon{font-size:48px;margin:10px}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
-<h1>رانینو | RANINO</h1>
-<p>با اطمینان یاد بگیر، با مهارت بران.</p>
+ <div class="top">
+  <div class="brand">
+   <div class="logo">R</div>
+   <div><strong>رانینو</strong><small>با اطمینان یاد بگیر، با مهارت بران</small></div>
+  </div>
+  <div class="avatar">🚘</div>
+ </div>
+ <div class="welcome">
+  <h2>به رانینو خوش آمدی</h2>
+  <p>قدم‌به‌قدم برای یادگیری رانندگی آماده شو.</p>
+ </div>
 </header>
-<main>
-<section id="home">
-<div class="card">
-<h3>به رانینو خوش آمدی</h3>
-<p>آموزش و تمرین قوانین رانندگی</p>
-<button class="primary" onclick="start()">شروع آزمون آزمایشی</button>
-</div>
-<div class="card">
-<b>آمار یادگیری</b>
-<p>تعداد پاسخ‌ها: <span id="count">۰</span></p>
-<p>بهترین نتیجه: <span id="best">۰٪</span></p>
-</div>
-<div class="card small">
-این نسخه آزمایشی است. پرسش‌ها تألیفی هستند و باید پیش از انتشار با منابع رسمی تطبیق داده شوند.
-</div>
+
+<main class="container">
+
+<section class="page active" id="home">
+ <div class="hero">
+  <h3>آماده یک آزمون هستی؟</h3>
+  <p>دانسته‌هایت را بسنج و پیشرفتت را دنبال کن.</p>
+  <button class="primary" onclick="startQuiz()">شروع آزمون ←</button>
+ </div>
+
+ <div class="section-title"><h3>دسترسی سریع</h3><span>بخش‌های آموزشی</span></div>
+ <div class="grid">
+  <button class="tile" onclick="showPage('quiz')"><span class="ico">📝</span><strong>آزمون آیین‌نامه</strong><small>تمرین و سنجش دانش</small></button>
+  <button class="tile" onclick="showPage('signs')"><span class="ico">🚦</span><strong>تابلوهای راهنمایی</strong><small>آشنایی با علائم</small></button>
+  <button class="tile" onclick="showPage('progress')"><span class="ico">📊</span><strong>گزارش پیشرفت</strong><small>نتایج آزمون‌ها</small></button>
+  <button class="tile" onclick="showPage('settings')"><span class="ico">⚙️</span><strong>تنظیمات</strong><small>شخصی‌سازی برنامه</small></button>
+ </div>
+
+ <div class="section-title"><h3>عملکرد من</h3><span>آمار ذخیره‌شده</span></div>
+ <div class="stats">
+  <div class="stat"><b id="homeTests">۰</b><small>آزمون انجام‌شده</small></div>
+  <div class="stat"><b id="homeBest">۰٪</b><small>بهترین نتیجه</small></div>
+  <div class="stat"><b id="homeCorrect">۰</b><small>پاسخ درست</small></div>
+ </div>
 </section>
-<section id="quiz" class="hidden">
-<div class="card">
-<div class="small" id="number"></div>
-<h3 id="question"></h3>
-<div id="options"></div>
-<div id="explain" class="hidden"></div>
-<button class="primary" id="next" onclick="next()" disabled>سؤال بعدی</button>
-<button onclick="home()">بازگشت</button>
-</div>
+
+<section class="page" id="quiz">
+ <div class="section-title"><h3>آزمون آیین‌نامه</h3><span>نسخه تمرینی</span></div>
+ <div class="panel" id="quizBox">
+  <div class="center">
+   <div class="bigicon">📚</div>
+   <h3>آماده یادگیری هستی؟</h3>
+   <p>سؤالات این نسخه نمونه آموزشی هستند و هنوز بانک رسمی و کامل آزمون محسوب نمی‌شوند.</p>
+   <button class="action" onclick="startQuiz()">شروع آزمون</button>
+  </div>
+ </div>
 </section>
-<section id="result" class="hidden">
-<div class="card">
-<h2>نتیجه آزمون</h2>
-<h3 id="score"></h3>
-<button class="primary" onclick="start()">آزمون دوباره</button>
-<button onclick="home()">صفحه اصلی</button>
-</div>
+
+<section class="page" id="signs">
+ <div class="section-title"><h3>آشنایی با تابلوها</h3><span>راهنمای آموزشی</span></div>
+ <div class="panel">
+  <div class="rowline"><strong>🔴 تابلوهای بازدارنده</strong><small>ممنوعیت یا محدودیت</small></div>
+  <div class="rowline"><strong>⚠️ تابلوهای هشداردهنده</strong><small>هشدار درباره خطر پیش‌رو</small></div>
+  <div class="rowline"><strong>🔵 تابلوهای اخباری و دستوری</strong><small>اطلاعات و دستور مسیر</small></div>
+  <p>در نسخه‌های بعدی، تصاویر تابلوها، معنی هر تابلو و آزمون تصویری به این بخش اضافه می‌شود.</p>
+ </div>
 </section>
+
+<section class="page" id="progress">
+ <div class="section-title"><h3>گزارش پیشرفت</h3><span>عملکرد شما</span></div>
+ <div class="stats">
+  <div class="stat"><b id="pTests">۰</b><small>تعداد آزمون</small></div>
+  <div class="stat"><b id="pBest">۰٪</b><small>بهترین امتیاز</small></div>
+  <div class="stat"><b id="pCorrect">۰</b><small>پاسخ درست</small></div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h3>بهترین نتیجه</h3>
+  <div class="progress"><div id="bestBar"></div></div>
+  <p id="progressText">هنوز آزمونی انجام نداده‌اید.</p>
+ </div>
+ <div class="panel">
+  <h3>یادآوری</h3>
+  <p>برای پیشرفت بهتر، هر روز کمی تمرین کنید و پاسخ‌های اشتباه را دوباره مرور کنید.</p>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <div class="section-title"><h3>تنظیمات برنامه</h3></div>
+ <div class="panel">
+  <div class="rowline">
+   <div><strong>حالت شب</strong><br><small>تغییر رنگ محیط برنامه</small></div>
+   <input type="checkbox" id="darkMode" onchange="toggleDark(this.checked)">
+  </div>
+  <div class="rowline">
+   <div><strong>اندازه نوشته</strong><br><small>تنظیم اندازه متن</small></div>
+   <select id="fontSize" onchange="changeFont(this.value)">
+    <option value="14">معمولی</option>
+    <option value="16">بزرگ</option>
+    <option value="18">خیلی بزرگ</option>
+   </select>
+  </div>
+  <div class="rowline">
+   <div><strong>پاک‌کردن آمار</strong><br><small>حذف نتایج ذخیره‌شده روی گوشی</small></div>
+   <button class="secondary" onclick="resetStats()">پاک کردن</button>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>نسخه برنامه</h3>
+  <p>رانینو نسخه ۲.۰ آزمایشی</p>
+  <p>محتوای آموزشی این نسخه نمونه است و برای انتشار عمومی باید با منابع رسمی و مقررات روز تطبیق داده شود.</p>
+ </div>
+</section>
+
+<section class="page" id="about">
+ <div class="section-title"><h3>درباره رانینو</h3></div>
+ <div class="panel center">
+  <div class="logo" style="margin:auto;width:65px;height:65px;font-size:35px">R</div>
+  <h2>رانینو | RANINO</h2>
+  <p>با اطمینان یاد بگیر، با مهارت بران.</p>
+ </div>
+ <div class="panel">
+  <h3>درباره سازنده</h3>
+  <p><strong>مهندس مجتبی محمودزاده</strong></p>
+  <p>اینستاگرام: <b>mr_mojtaba_mahmoodzade</b></p>
+  <p>رانینو با هدف کمک به آموزش بهتر مفاهیم رانندگی و آمادگی هنرجویان طراحی شده است.</p>
+ </div>
+ <div class="panel">
+  <h3>درباره برنامه</h3>
+  <p>رانینو یک اپلیکیشن آموزشی در زمینه یادگیری مفاهیم رانندگی، آشنایی با علائم و تمرین آزمون‌های آیین‌نامه است.</p>
+  <p>نسخه فعلی آزمایشی است و محتوای آن به‌تدریج تکمیل خواهد شد.</p>
+ </div>
+</section>
+
+<footer>RANINO • نسخه ۲.۰ آزمایشی</footer>
 </main>
+
+<nav class="bottom">
+ <button class="navbtn active" data-page="home" onclick="showPage('home')"><span>⌂</span>خانه</button>
+ <button class="navbtn" data-page="quiz" onclick="showPage('quiz')"><span>📝</span>آزمون</button>
+ <button class="navbtn" data-page="signs" onclick="showPage('signs')"><span>🚦</span>تابلوها</button>
+ <button class="navbtn" data-page="progress" onclick="showPage('progress')"><span>📊</span>پیشرفت</button>
+ <button class="navbtn" data-page="settings" onclick="showPage('settings')"><span>⚙️</span>تنظیمات</button>
+</nav>
+
 <script>
 const questions=[
-{q:"تابلوی مثلثی با حاشیه قرمز معمولاً چه مفهومی دارد؟",o:["اخطاری","دستوری","راهنمای مسیر","محل پارک"],a:0,e:"این تابلوها معمولاً برای هشدار درباره خطر یا وضعیت پیش‌رو هستند."},
-{q:"تابلوی هشت‌ضلعی قرمز چه دستوری می‌دهد؟",o:["احتیاط","ایست کامل","عبور آزاد","افزایش سرعت"],a:1,e:"راننده باید پیش از ادامه حرکت توقف کامل کند."},
-{q:"در تقاطع هم‌عرض بدون تابلو، قاعده عمومی حق تقدم چیست؟",o:["با وسیله سمت چپ","با وسیله سمت راست","با خودروی بزرگ‌تر","با خودروی سریع‌تر"],a:1,e:"قاعده عمومی در چنین تقاطعی، رعایت حق تقدم وسیله سمت راست است."},
-{q:"در هوای بارانی چرا باید فاصله طولی را بیشتر کرد؟",o:["کاهش مصرف سوخت","کاهش چسبندگی و افزایش مسافت توقف","گرم شدن موتور","دید بهتر"],a:1,e:"سطح خیس می‌تواند چسبندگی را کم و توقف را دشوارتر کند."},
-{q:"هنگام نزدیک شدن به گذرگاه عابر پیاده چه باید کرد؟",o:["افزایش سرعت","کاهش سرعت و آمادگی برای توقف","بوق ممتد","عبور بدون توجه"],a:1,e:"باید مراقب عابران بود و در صورت لزوم توقف کرد."},
-{q:"چراغ راهنمای خودرو برای چیست؟",o:["اعلام قصد تغییر مسیر","روشن کردن کابین","هشدار موتور","جایگزین آینه"],a:0,e:"با راهنما قصد گردش یا تغییر مسیر را اعلام می‌کنیم."},
-{q:"پیش از تغییر خط عبور چه کاری لازم است؟",o:["بررسی آینه‌ها و نقطه کور و زدن راهنما","فقط بوق زدن","شتاب ناگهانی","ترمز شدید"],a:0,e:"اطراف و نقطه کور را بررسی کن و فقط در صورت ایمن بودن تغییر مسیر بده."},
-{q:"وظیفه اصلی روغن موتور چیست؟",o:["کاهش اصطکاک قطعات","افزایش باد لاستیک","خنک کردن کابین","روشن کردن چراغ‌ها"],a:0,e:"روغن موتور قطعات متحرک را روان‌کاری می‌کند."},
-{q:"استفاده از تلفن همراه دستی هنگام رانندگی چه خطری دارد؟",o:["حواس‌پرتی","افزایش تمرکز","بهبود دید","کاهش زمان واکنش"],a:0,e:"تلفن همراه توجه راننده را از مسیر منحرف می‌کند."},
-{q:"هنگام روبه‌رو شدن با خودروی مقابل در شب، با نوربالا چه باید کرد؟",o:["همیشه روشن بماند","به نورپایین تبدیل شود","چراغ‌ها خاموش شوند","فلاشر روشن شود"],a:1,e:"نوربالا می‌تواند راننده مقابل را خیره کند."}
+ {q:"چراغ قرمز راهنمایی به چه معناست؟",a:["عبور آزاد است","توقف کامل","افزایش سرعت"],c:1,e:"چراغ قرمز فرمان توقف را نشان می‌دهد."},
+ {q:"هنگام نزدیک شدن به خط عابر پیاده چه باید کرد؟",a:["توجه و آمادگی برای توقف","افزایش سرعت","استفاده از بوق"],c:0,e:"راننده باید مراقب عبور عابران باشد و در صورت لزوم توقف کند."},
+ {q:"کمربند ایمنی برای چیست؟",a:["زیبایی خودرو","کاهش خطر آسیب در تصادف","افزایش سرعت"],c:1,e:"کمربند ایمنی یکی از تجهیزات مهم حفاظت از سرنشینان است."},
+ {q:"تابلوی مثلثی با حاشیه قرمز معمولاً چه مفهومی دارد؟",a:["هشدار","اطلاع‌رسانی گردشگری","پایان مسیر"],c:0,e:"تابلوهای مثلثی با حاشیه قرمز معمولاً هشداردهنده‌اند."},
+ {q:"در هوای بارانی فاصله با خودروی جلویی باید چگونه باشد؟",a:["کمتر شود","بیشتر شود","تغییری نکند"],c:1,e:"سطح خیس می‌تواند مسافت توقف را افزایش دهد."},
+ {q:"هنگام رانندگی استفاده از تلفن همراه چه وضعیتی دارد؟",a:["باعث کاهش تمرکز می‌شود","همیشه بی‌خطر است","تمرکز را بیشتر می‌کند"],c:0,e:"استفاده از تلفن همراه تمرکز راننده را کاهش می‌دهد."},
+ {q:"پیش از تغییر مسیر چه کاری لازم است؟",a:["اعلام با راهنما و بررسی اطراف","ترمز ناگهانی","فقط بوق زدن"],c:0,e:"پیش از تغییر مسیر باید اطراف را بررسی و قصد خود را اعلام کرد."},
+ {q:"در تقاطع باید به چه چیزی توجه کرد؟",a:["فقط سرعت خود","علائم، حق تقدم و اطراف","فقط خودروی پشت سر"],c:1,e:"رعایت علائم و حق تقدم برای عبور ایمن ضروری است."},
+ {q:"هنگام خستگی شدید چه تصمیمی ایمن‌تر است؟",a:["ادامه رانندگی با سرعت بیشتر","توقف در محل امن و استراحت","باز کردن پنجره و ادامه بدون توقف"],c:1,e:"خستگی تمرکز و واکنش راننده را مختل می‌کند."},
+ {q:"پیش از حرکت با خودرو چه کاری باید انجام شود؟",a:["بررسی وضعیت خودرو و تنظیم آینه‌ها","فقط روشن کردن ضبط","شتاب‌گیری سریع"],c:0,e:"بررسی اولیه خودرو و تنظیم آینه‌ها به رانندگی ایمن کمک می‌کند."}
 ];
-let list=[],i=0,correct=0,answered=false;
-function start(){
-list=[...questions].sort(()=>Math.random()-.5);
-i=0;correct=0;
-show("quiz");render();
+
+let quiz=[],index=0,score=0,answered=false;
+let stats=JSON.parse(localStorage.getItem('raninoStats')||'{"tests":0,"best":0,"correct":0}');
+
+function fa(n){return Number(n).toLocaleString('fa-IR')}
+function save(){localStorage.setItem('raninoStats',JSON.stringify(stats));updateStats()}
+function updateStats(){
+ document.getElementById('homeTests').textContent=fa(stats.tests);
+ document.getElementById('homeBest').textContent=fa(stats.best)+'٪';
+ document.getElementById('homeCorrect').textContent=fa(stats.correct);
+ document.getElementById('pTests').textContent=fa(stats.tests);
+ document.getElementById('pBest').textContent=fa(stats.best)+'٪';
+ document.getElementById('pCorrect').textContent=fa(stats.correct);
+ document.getElementById('bestBar').style.width=stats.best+'%';
+ document.getElementById('progressText').textContent=stats.tests?
+ 'بهترین نتیجه شما '+fa(stats.best)+' درصد است.':'هنوز آزمونی انجام نداده‌اید.';
 }
-function render(){
-answered=false;
-document.getElementById("number").textContent="سؤال "+(i+1)+" از "+list.length;
-document.getElementById("question").textContent=list[i].q;
-document.getElementById("options").innerHTML="";
-document.getElementById("explain").className="hidden";
-document.getElementById("next").disabled=true;
-list[i].o.forEach((v,n)=>{
-let b=document.createElement("button");
-b.className="option";b.textContent=v;
-b.onclick=()=>answer(n,b);
-document.getElementById("options").appendChild(b);
-});
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo(0,0);
+ if(id==='progress')updateStats();
 }
-function answer(n){
-if(answered)return;
-answered=true;
-let q=list[i];
-if(n===q.a)correct++;
-[...document.getElementById("options").children].forEach((b,j)=>{
-b.disabled=true;
-if(j===q.a)b.classList.add("good");
-else if(j===n)b.classList.add("bad");
-});
-let e=document.getElementById("explain");
-e.className="card";
-e.textContent=(n===q.a?"پاسخ درست. ":"پاسخ صحیح: "+q.o[q.a]+". ")+q.e;
-document.getElementById("next").disabled=false;
-document.getElementById("next").textContent=i===list.length-1?"مشاهده نتیجه":"سؤال بعدی";
+function startQuiz(){
+ quiz=[...questions].sort(()=>Math.random()-.5).slice(0,10);
+ index=0;score=0;answered=false;
+ showPage('quiz');renderQuestion();
 }
-function next(){
-if(!answered)return;
-if(i<list.length-1){i++;render();}
-else{
-let pct=Math.round(correct/list.length*100);
-let old=Number(localStorage.getItem("raninoBest")||0);
-if(pct>old)localStorage.setItem("raninoBest",pct);
-let count=Number(localStorage.getItem("raninoCount")||0)+list.length;
-localStorage.setItem("raninoCount",count);
-document.getElementById("score").textContent=correct+" پاسخ درست از "+list.length+"، نتیجه "+pct+" درصد";
-document.getElementById("count").textContent=count;
-document.getElementById("best").textContent=localStorage.getItem("raninoBest")+"٪";
-show("result");
+function renderQuestion(){
+ const box=document.getElementById('quizBox');
+ if(index>=quiz.length){finishQuiz();return}
+ let q=quiz[index];
+ box.innerHTML=`
+ <div style="display:flex;justify-content:space-between">
+ <small class="muted">سؤال ${fa(index+1)} از ${fa(quiz.length)}</small>
+ <small class="muted">پاسخ درست: ${fa(score)}</small></div>
+ <div class="progress" style="margin:12px 0 20px"><div style="width:${(index/quiz.length)*100}%"></div></div>
+ <h3>${q.q}</h3>
+ ${q.a.map((a,i)=>`<button class="option" onclick="answer(${i})" id="opt${i}">${fa(i+1)}. ${a}</button>`).join('')}
+ <div id="feedback"></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:15px">
+ <button class="action" id="nextBtn" style="display:none" onclick="nextQuestion()">سؤال بعدی</button></div>`;
+ answered=false;
 }
+function answer(choice){
+ if(answered)return;
+ answered=true;
+ let q=quiz[index];
+ let correct=choice===q.c;
+ if(correct)score++;
+ q.a.forEach((a,i)=>{
+  let el=document.getElementById('opt'+i);
+  if(i===q.c)el.classList.add('correct');
+  else if(i===choice)el.classList.add('wrong');
+ });
+ document.getElementById('feedback').innerHTML=
+ `<div class="feedback"><b>${correct?'آفرین، پاسخ درست است.':'این پاسخ درست نیست.'}</b><br>${q.e}</div>`;
+ document.getElementById('nextBtn').style.display='block';
 }
-function show(id){
-["home","quiz","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+function nextQuestion(){index++;renderQuestion()}
+function finishQuiz(){
+ let percent=Math.round(score/quiz.length*100);
+ stats.tests++;stats.correct+=score;stats.best=Math.max(stats.best,percent);save();
+ document.getElementById('quizBox').innerHTML=`
+ <div class="center">
+ <div class="bigicon">🏁</div><h2>آزمون تمام شد</h2>
+ <h1 style="color:var(--teal);font-size:42px">${fa(percent)}٪</h1>
+ <p>از ${fa(quiz.length)} سؤال، ${fa(score)} پاسخ درست داشتی.</p>
+ <button class="action" onclick="startQuiz()">آزمون دوباره</button>
+ <button class="secondary" onclick="showPage('progress')">مشاهده پیشرفت</button>
+ </div>`;
 }
-function home(){
-document.getElementById("count").textContent=localStorage.getItem("raninoCount")||"۰";
-document.getElementById("best").textContent=(localStorage.getItem("raninoBest")||"۰")+"٪";
-show("home");
+function toggleDark(on){
+ document.body.classList.toggle('dark',on);
+ localStorage.setItem('raninoDark',on?'1':'0');
 }
-home();
+function changeFont(size){
+ document.documentElement.style.fontSize=size+'px';
+ localStorage.setItem('raninoFont',size);
+}
+function resetStats(){
+ if(confirm('آمار آزمون‌ها پاک شود؟')){
+  stats={tests:0,best:0,correct:0};save();
+ }
+}
+document.getElementById('darkMode').checked=localStorage.getItem('raninoDark')==='1';
+toggleDark(document.getElementById('darkMode').checked);
+let savedFont=localStorage.getItem('raninoFont')||'14';
+document.getElementById('fontSize').value=savedFont;
+changeFont(savedFont);
+updateStats();
 </script>
 </body>
 </html>
