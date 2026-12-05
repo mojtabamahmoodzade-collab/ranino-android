@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>رانینو | آموزش رانندگی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fa;color:#172b3a;font-family:Tahoma,Arial;line-height:1.9}
+header{background:#102a43;color:white;padding:25px 18px;border-radius:0 0 25px 25px}
+header h1{margin:0;color:#f4b942}
+header p{margin:5px 0}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:white;padding:17px;margin:13px 0;border-radius:16px;box-shadow:0 3px 12px #102a4310}
+button{border:0;border-radius:11px;padding:12px;margin:5px;font:inherit;cursor:pointer}
+.primary{background:#16a6a0;color:white}
+.option{display:block;width:100%;text-align:right;background:#edf2f6;color:#102a43}
+.option:disabled{opacity:1}
+.good{background:#d9f5e5!important}
+.bad{background:#ffe0e0!important}
+.small{color:#667788;font-size:13px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>رانینو | RANINO</h1>
+<p>با اطمینان یاد بگیر، با مهارت بران.</p>
+</header>
+<main>
+<section id="home">
+<div class="card">
+<h3>به رانینو خوش آمدی</h3>
+<p>آموزش و تمرین قوانین رانندگی</p>
+<button class="primary" onclick="start()">شروع آزمون آزمایشی</button>
+</div>
+<div class="card">
+<b>آمار یادگیری</b>
+<p>تعداد پاسخ‌ها: <span id="count">۰</span></p>
+<p>بهترین نتیجه: <span id="best">۰٪</span></p>
+</div>
+<div class="card small">
+این نسخه آزمایشی است. پرسش‌ها تألیفی هستند و باید پیش از انتشار با منابع رسمی تطبیق داده شوند.
+</div>
+</section>
+<section id="quiz" class="hidden">
+<div class="card">
+<div class="small" id="number"></div>
+<h3 id="question"></h3>
+<div id="options"></div>
+<div id="explain" class="hidden"></div>
+<button class="primary" id="next" onclick="next()" disabled>سؤال بعدی</button>
+<button onclick="home()">بازگشت</button>
+</div>
+</section>
+<section id="result" class="hidden">
+<div class="card">
+<h2>نتیجه آزمون</h2>
+<h3 id="score"></h3>
+<button class="primary" onclick="start()">آزمون دوباره</button>
+<button onclick="home()">صفحه اصلی</button>
+</div>
+</section>
+</main>
+<script>
+const questions=[
+{q:"تابلوی مثلثی با حاشیه قرمز معمولاً چه مفهومی دارد؟",o:["اخطاری","دستوری","راهنمای مسیر","محل پارک"],a:0,e:"این تابلوها معمولاً برای هشدار درباره خطر یا وضعیت پیش‌رو هستند."},
+{q:"تابلوی هشت‌ضلعی قرمز چه دستوری می‌دهد؟",o:["احتیاط","ایست کامل","عبور آزاد","افزایش سرعت"],a:1,e:"راننده باید پیش از ادامه حرکت توقف کامل کند."},
+{q:"در تقاطع هم‌عرض بدون تابلو، قاعده عمومی حق تقدم چیست؟",o:["با وسیله سمت چپ","با وسیله سمت راست","با خودروی بزرگ‌تر","با خودروی سریع‌تر"],a:1,e:"قاعده عمومی در چنین تقاطعی، رعایت حق تقدم وسیله سمت راست است."},
+{q:"در هوای بارانی چرا باید فاصله طولی را بیشتر کرد؟",o:["کاهش مصرف سوخت","کاهش چسبندگی و افزایش مسافت توقف","گرم شدن موتور","دید بهتر"],a:1,e:"سطح خیس می‌تواند چسبندگی را کم و توقف را دشوارتر کند."},
+{q:"هنگام نزدیک شدن به گذرگاه عابر پیاده چه باید کرد؟",o:["افزایش سرعت","کاهش سرعت و آمادگی برای توقف","بوق ممتد","عبور بدون توجه"],a:1,e:"باید مراقب عابران بود و در صورت لزوم توقف کرد."},
+{q:"چراغ راهنمای خودرو برای چیست؟",o:["اعلام قصد تغییر مسیر","روشن کردن کابین","هشدار موتور","جایگزین آینه"],a:0,e:"با راهنما قصد گردش یا تغییر مسیر را اعلام می‌کنیم."},
+{q:"پیش از تغییر خط عبور چه کاری لازم است؟",o:["بررسی آینه‌ها و نقطه کور و زدن راهنما","فقط بوق زدن","شتاب ناگهانی","ترمز شدید"],a:0,e:"اطراف و نقطه کور را بررسی کن و فقط در صورت ایمن بودن تغییر مسیر بده."},
+{q:"وظیفه اصلی روغن موتور چیست؟",o:["کاهش اصطکاک قطعات","افزایش باد لاستیک","خنک کردن کابین","روشن کردن چراغ‌ها"],a:0,e:"روغن موتور قطعات متحرک را روان‌کاری می‌کند."},
+{q:"استفاده از تلفن همراه دستی هنگام رانندگی چه خطری دارد؟",o:["حواس‌پرتی","افزایش تمرکز","بهبود دید","کاهش زمان واکنش"],a:0,e:"تلفن همراه توجه راننده را از مسیر منحرف می‌کند."},
+{q:"هنگام روبه‌رو شدن با خودروی مقابل در شب، با نوربالا چه باید کرد؟",o:["همیشه روشن بماند","به نورپایین تبدیل شود","چراغ‌ها خاموش شوند","فلاشر روشن شود"],a:1,e:"نوربالا می‌تواند راننده مقابل را خیره کند."}
+];
+let list=[],i=0,correct=0,answered=false;
+function start(){
+list=[...questions].sort(()=>Math.random()-.5);
+i=0;correct=0;
+show("quiz");render();
+}
+function render(){
+answered=false;
+document.getElementById("number").textContent="سؤال "+(i+1)+" از "+list.length;
+document.getElementById("question").textContent=list[i].q;
+document.getElementById("options").innerHTML="";
+document.getElementById("explain").className="hidden";
+document.getElementById("next").disabled=true;
+list[i].o.forEach((v,n)=>{
+let b=document.createElement("button");
+b.className="option";b.textContent=v;
+b.onclick=()=>answer(n,b);
+document.getElementById("options").appendChild(b);
+});
+}
+function answer(n){
+if(answered)return;
+answered=true;
+let q=list[i];
+if(n===q.a)correct++;
+[...document.getElementById("options").children].forEach((b,j)=>{
+b.disabled=true;
+if(j===q.a)b.classList.add("good");
+else if(j===n)b.classList.add("bad");
+});
+let e=document.getElementById("explain");
+e.className="card";
+e.textContent=(n===q.a?"پاسخ درست. ":"پاسخ صحیح: "+q.o[q.a]+". ")+q.e;
+document.getElementById("next").disabled=false;
+document.getElementById("next").textContent=i===list.length-1?"مشاهده نتیجه":"سؤال بعدی";
+}
+function next(){
+if(!answered)return;
+if(i<list.length-1){i++;render();}
+else{
+let pct=Math.round(correct/list.length*100);
+let old=Number(localStorage.getItem("raninoBest")||0);
+if(pct>old)localStorage.setItem("raninoBest",pct);
+let count=Number(localStorage.getItem("raninoCount")||0)+list.length;
+localStorage.setItem("raninoCount",count);
+document.getElementById("score").textContent=correct+" پاسخ درست از "+list.length+"، نتیجه "+pct+" درصد";
+document.getElementById("count").textContent=count;
+document.getElementById("best").textContent=localStorage.getItem("raninoBest")+"٪";
+show("result");
+}
+}
+function show(id){
+["home","quiz","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+}
+function home(){
+document.getElementById("count").textContent=localStorage.getItem("raninoCount")||"۰";
+document.getElementById("best").textContent=(localStorage.getItem("raninoBest")||"۰")+"٪";
+show("home");
+}
+home();
+</script>
+</body>
+</html>
